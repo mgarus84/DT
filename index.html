@@ -32,19 +32,23 @@ img{display:block;width:100%;max-width:820px;margin:10px auto;border:1px solid #
     </style>
     <h2>Generator promptu</h2>
     <p class="lead">Wpiszcie dane WASZEJ persony (z formularza) i WASZEGO konceptu, skopiujcie prompt i wklejcie do narzędzia AI wskazanego przez prowadzącą.</p>
-    <label>Imię i sytuacja persony <small>(np. „Henryk, 74 lata, mieszka sam, dzieci 200 km dalej")</small></label>
+    <label>Imię i sytuacja persony</label>
     <input id="g-imie" autocomplete="off">
-    <label>Zachowania <small>(2–3, z formularza persony)</small></label>
+    <label>Zachowania</label>
     <textarea id="g-zach"></textarea>
-    <label>Bariery <small>(2, z formularza persony)</small></label>
+    <label>Bariery</label>
     <textarea id="g-bar"></textarea>
     <label>Cytat persony</label>
     <input id="g-cytat" autocomplete="off">
-    <label>Koncept — co to jest <small>(pole 1)</small></label>
+    <label>Nazwa robocza pomysłu</label>
+    <input id="g-nazwa" autocomplete="off">
+    <label>Nasze pytanie (HMW)</label>
+    <input id="g-hmw" autocomplete="off">
+    <label>Koncept — co to jest <small>jedno zdanie, bez trudnych słów — ma zrozumieć osoba spoza zespołu</small></label>
     <input id="g-co" autocomplete="off">
-    <label>Koncept — co zmienia <small>(pole 3)</small></label>
+    <label>Koncept — co zmienia <small>co wasza persona będzie robić inaczej niż teraz</small></label>
     <input id="g-zm" autocomplete="off">
-    <label>Koncept — początek <small>(pole 4: gdzie persona pierwszy raz widzi pomysł i co robi)</small></label>
+    <label>Koncept — początek <small>opiszcie scenę: gdzie persona jest, gdy pierwszy raz widzi wasz pomysł — co widzi i co robi zaraz potem</small></label>
     <textarea id="g-pocz"></textarea>
     <button class="btn" id="g-btn" type="button">Skopiuj gotowy prompt</button>
     <p class="hint">Jeśli kopiowanie nie zadziała: przytrzymajcie palec na tekście poniżej i skopiujcie ręcznie.</p>
@@ -52,12 +56,12 @@ img{display:block;width:100%;max-width:820px;margin:10px auto;border:1px solid #
   </section>
   <script>
   (function(){
-    var ids=['g-imie','g-zach','g-bar','g-cytat','g-co','g-zm','g-pocz'];
+    var ids=['g-imie','g-zach','g-bar','g-cytat','g-nazwa','g-hmw','g-co','g-zm','g-pocz'];
     function v(id){return document.getElementById(id).value.trim()||'[UZUPEŁNIJCIE]';}
     function build(){
       return 'Wciel się w konkretną osobę i pozostań w tej roli do końca rozmowy.\n'
       +'KIM JESTEŚ: '+v('g-imie')+'. Twoje zachowania: '+v('g-zach')+'. Twoje bariery: '+v('g-bar')+'. Twoje słowa: \u201e'+v('g-cytat')+'\u201d.\n'
-      +'Zespół studencki zaprojektował dla ciebie rozwiązanie. CO TO JEST: '+v('g-co')+'. CO ZMIENIA: '+v('g-zm')+'. POCZĄTEK: '+v('g-pocz')+'.\n'
+      +'Zespół studencki, szukając odpowiedzi na pytanie \u201e'+v('g-hmw')+'\u201d, zaprojektował dla ciebie rozwiązanie o roboczej nazwie \u201e'+v('g-nazwa')+'\u201d. CO TO JEST: '+v('g-co')+'. CO ZMIENIA: '+v('g-zm')+'. POCZĄTEK: '+v('g-pocz')+'.\n'
       +'Odpowiadaj w pierwszej osobie, prostym językiem, maksymalnie 200 słów:\n'
       +'1. SCENA — przeżyj moment z POCZĄTKU krok po kroku: co widzisz, co myślisz, co robisz. Zachowuj się tak, jak naprawdę zachowuje się osoba z twoimi barierami, a nie jak ktoś uprzejmy dla studentów.\n'
       +'2. STOP — wskaż dokładny moment, w którym się zatrzymujesz albo rezygnujesz, i powiedz dlaczego, odwołując się do swoich barier i przyzwyczajeń.\n'
